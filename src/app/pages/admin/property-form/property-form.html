@@ -1,0 +1,92 @@
+<div class="card vw-100 m-auto mt-5" style="max-width: 700px;">
+    <div class="card-body">
+      <h4 class="card-title">Cadastro de Imóvel</h4>
+  
+      <form [formGroup]="formCadastro" (ngSubmit)="envioDados()">
+  
+        <!-- Tipo -->
+        <div class="mb-3">
+          <label class="form-label">Tipo de Imóvel</label>
+          <select class="form-select" formControlName="type">
+            <option value="">Selecione</option>
+            <option value="casa">Casa</option>
+            <option value="apartamento">Apartamento</option>
+            <option value="terreno">Terreno</option>
+          </select>
+        </div>
+  
+        <!-- Endereço -->
+        <div class="mb-3">
+          <label class="form-label">Endereço</label>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Digite o endereço"
+            formControlName="address"
+          />
+        </div>
+  
+        <!-- Metragem -->
+        <div class="mb-3">
+          <label class="form-label">Metragem (m²)</label>
+          <input
+            type="number"
+            class="form-control"
+            placeholder="Ex: 120"
+            formControlName="area"
+          />
+        </div>
+  
+        <!-- Preço -->
+        <div class="mb-3">
+          <label class="form-label">Preço (R$)</label>
+          <input
+            type="number"
+            class="form-control"
+            placeholder="Ex: 350000"
+            formControlName="price"
+          />
+        </div>
+  
+        <!-- Modalidade -->
+        <div class="mb-3">
+          <label class="form-label">Modalidade</label>
+          <select class="form-select" formControlName="modality">
+            <option value="">Selecione</option>
+            <option value="venda">Venda</option>
+            <option value="aluguel">Aluguel</option>
+          </select>
+        </div>
+  
+        <!-- Status -->
+        <div class="mb-3">
+          <label class="form-label">Status</label>
+          <select class="form-select" formControlName="status">
+            <option value="">Selecione</option>
+            <option value="disponivel">Disponível</option>
+            <option value="vendido">Vendido</option>
+            <option value="alugado">Alugado</option>
+          </select>
+        </div>
+  
+        <!-- Descrição -->
+        <div class="mb-3">
+          <label class="form-label">Descrição</label>
+          <textarea
+            class="form-control"
+            rows="3"
+            placeholder="Descrição do imóvel"
+            formControlName="description"
+          ></textarea>
+        </div>
+  
+        <!-- Botão -->
+        <div class="mb-3">
+          <button type="submit" class="btn btn-success w-100">
+            Salvar Imóvel
+          </button>
+        </div>
+  
+      </form>
+    </div>
+  </div>

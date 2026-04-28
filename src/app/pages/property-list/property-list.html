@@ -1,0 +1,21 @@
+<section class="container">
+    <h2 class="mb-3">Imobiliária dos Animais</h2>
+    @if (carregandoProperties()) {
+        <div class="text-center py-5">
+            <div class="soinner-border text-primary" roles="status">
+                <span class="visually-hidden">Carregando...</span>
+            </div>
+        </div>
+    } @else if (properties().length === 0) {
+        <div class="alert alert-info">Nenhum plano encontrao!</div>
+    } @else {
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            @for (property of properties(); track $index){
+                <app-property-card [property]="property"></app-property-card>
+            }
+        </div>
+    }
+</section>
+
+
+
